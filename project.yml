@@ -1,0 +1,69 @@
+name: SalahTracker
+options:
+  bundleIdPrefix: com.jacobtrophy
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGN_IDENTITY: ""
+targets:
+  SalahTracker:
+    type: application
+    platform: iOS
+    sources:
+      - path: SalahApp
+        excludes:
+          - Info.plist
+          - SalahTracker.entitlements
+      - path: Shared
+    info:
+      path: SalahApp/Info.plist
+      properties:
+        CFBundleDisplayName: Salah Tracker
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: SalahApp/SalahTracker.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.jacobtrophy.salahtracker
+    dependencies:
+      - target: SalahWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jacobtrophy.salahtracker
+        GENERATE_INFOPLIST_FILE: NO
+  SalahWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SalahWidget
+        excludes:
+          - Info.plist
+          - SalahWidget.entitlements
+      - path: Shared
+    info:
+      path: SalahWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Salah Tracker
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: SalahWidget/SalahWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.jacobtrophy.salahtracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jacobtrophy.salahtracker.widget
+        GENERATE_INFOPLIST_FILE: NO
